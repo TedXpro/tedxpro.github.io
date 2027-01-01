@@ -1,5 +1,6 @@
 ---
 title: A bookshop run from the command line
+search: Python bookstore inventory and sales CLI
 summary: Stock, sales and pricing for shops that sell new, used and rare books side by side, without the spreadsheet.
 group: products
 order: 4
@@ -9,6 +10,7 @@ shared: true
 built: [Python, argparse, pytest, GitHub Actions]
 scene: shelf
 proof: 538 tests
+share: Stock, sales and pricing, with 538 tests
 links:
   - { label: See the code, url: "https://github.com/TedXpro/BookStore" }
   - { label: The tests, url: "https://github.com/TedXpro/BookStore/tree/main/tests" }

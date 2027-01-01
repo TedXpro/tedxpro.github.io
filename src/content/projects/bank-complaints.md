@@ -1,5 +1,6 @@
 ---
 title: Thirteen thousand complaints in one week
+search: Bank complaint analysis with NLP and RAG
 summary: Reads 60,000 bank complaints, sends each one to the right team, raises an alarm when a problem surges, and explains what went wrong.
 group: ai
 order: 1

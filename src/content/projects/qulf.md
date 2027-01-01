@@ -1,5 +1,6 @@
 ---
 title: Qulf
+search: Qulf, a programming language in English and Amharic
 summary: A programming language as easy to write as Python. It finds your mistakes before the program runs, and you can write it in English or Amharic.
 group: products
 order: 5
@@ -9,6 +10,7 @@ built: [TypeScript, MIPS32 assembly]
 scene: lock
 playground: true
 proof: 301 tests, and a compiler you can try here
+share: A programming language in English and Amharic
 links:
   - { label: See the code, url: "https://github.com/TedXpro/Qulf" }
   - { label: The language guide, url: "https://github.com/TedXpro/Qulf/blob/main/docs/LANGUAGE.md" }

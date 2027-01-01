@@ -4,16 +4,20 @@ import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/plus-jakarta-sans";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
-import { name, role, profiles } from "../data/site.js";
+import { fullName, name, otherNames, profiles, role } from "../data/site.js";
+import { square, wide } from "../data/share.js";
 
-const { title, description, tone = "page", current, image = "/og-image.jpg", home = false, data, hidden = false } = Astro.props;
-const fullTitle = home ? `${name} — ${role}` : `${title} — ${name}`;
+// "search" is the title for search results, when the page's own title wouldn't tell a stranger what it is.
+const { title, search = title, description, tone = "page", current, share = "home", home = false, data, hidden = false } = Astro.props;
+const fullTitle = home ? `${fullName} — ${role}` : `${title} — ${name}`;
+const searchTitle = home ? fullTitle : `${search} — ${name}`;
 const url = new URL(Astro.url.pathname, Astro.site);
 // Facts for search engines and AI, in the schema.org format. Other pages point back to this person by @id.
 const person = {
   "@type": "Person",
   "@id": new URL("/#person", Astro.site),
-  name,
+  name: fullName,
+  alternateName: otherNames,
   url: Astro.site,
   image: new URL("/img/yohannes.webp", Astro.site),
   jobTitle: role,
@@ -24,7 +28,7 @@ const person = {
   sameAs: profiles.map((p) => p.url),
 };
 const facts = home
-  ? [{ "@type": "WebSite", "@id": new URL("/#website", Astro.site), name, url: Astro.site }, { "@type": "ProfilePage", url, mainEntity: person }]
+  ? [{ "@type": "WebSite", "@id": new URL("/#website", Astro.site), name, alternateName: [fullName], url: Astro.site }, { "@type": "ProfilePage", url, primaryImageOfPage: square(share, Astro.site), mainEntity: person }]
   : data;
 // "<" is written as a code, so no text can end the script early.
 const graph = facts && JSON.stringify({ "@context": "https://schema.org", "@graph": facts }).replaceAll("<", "\\u003c");
@@ -35,9 +39,10 @@ const graph = facts && JSON.stringify({ "@context": "https://schema.org", "@grap
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{searchTitle}</title>
     <meta name="description" content={description} />
-    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="robots" content={hidden ? "noindex" : "max-image-preview:large"} />
+    {!hidden && <link rel="canonical" href={url} />}
     <meta name="theme-color" content="#f8f7f4" />
     <meta name="google-site-verification" content="ptDNk8g-TkIPNbxv_FiVI5JEVhUJTcIDQjQZGnv7gzs" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -49,10 +54,10 @@ const graph = facts && JSON.stringify({ "@context": "https://schema.org", "@grap
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={wide(share, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${name}, ${role}`} />
+    <meta property="og:image:alt" content={share === "home" ? `${fullName}, ${role}` : `${title}, by ${fullName}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {home && <link rel="preload" as="image" href="/img/slab.webp" />}
     <slot name="head" />

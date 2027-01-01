@@ -86,7 +86,7 @@ function along(path, count, closed = false) {
   });
 }
 
-const scenes = {
+export const scenes = {
   // A padlock with a dark keyhole.
   lock(w, h) {
     const s = Math.min(w * 0.86, h * 0.9), u = s / 16.5, cx = w / 2, top = h / 2 - s * 0.06, points = [];

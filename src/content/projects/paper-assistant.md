@@ -1,5 +1,6 @@
 ---
 title: An assistant that admits when it can't answer
+search: Agentic RAG assistant for AI research papers
 summary: Answers questions from five landmark AI papers, cites where each answer came from, and declines when they don't cover the topic.
 group: ai
 order: 5

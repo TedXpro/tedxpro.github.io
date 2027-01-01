@@ -1,5 +1,6 @@
 ---
 title: Finding the right tender among 15,952
+search: Semantic search for EU tenders with PySpark
 summary: A search engine for public tenders that matches meaning rather than exact words, trained on the notices themselves.
 group: ai
 order: 2

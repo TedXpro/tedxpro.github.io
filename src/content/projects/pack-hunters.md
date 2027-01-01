@@ -1,5 +1,6 @@
 ---
 title: Three hunters that learned to work as a pack
+search: Multi-agent reinforcement learning game in Unity
 summary: You're faster than any of them, so three hunters have to learn to cut you off together.
 group: games
 order: 1

@@ -3,7 +3,8 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Contact from "../../components/Contact.astro";
 import Niche from "../../components/Niche.astro";
-import { groups, name } from "../../data/site.js";
+import { fullName, groups, name } from "../../data/site.js";
+import { square } from "../../data/share.js";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const at = (path) => new URL(path, Astro.site).href;
@@ -13,7 +14,8 @@ const data = [
     "@type": "CollectionPage",
     name: `Work by ${name}`,
     url: at("/work/"),
-    about: { "@type": "Person", "@id": at("/#person"), name, url: at("/") },
+    primaryImageOfPage: square("home", Astro.site),
+    about: { "@type": "Person", "@id": at("/#person"), name: fullName, url: at("/") },
     mainEntity: { "@type": "ItemList", itemListElement: shown.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.data.title, url: at(`/work/${p.id}/`) })) },
   },
 ];

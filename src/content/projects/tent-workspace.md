@@ -1,5 +1,6 @@
 ---
 title: Tent Workspace
+search: Tent Workspace, delivery planning
 summary: Delivery planning and live driver progress for distributors with 5 to 30 vehicles, built at Tent Softlab.
 group: products
 order: 2
@@ -8,6 +9,7 @@ part: I led the backend, as a software engineer at Tent Softlab.
 shared: true
 built: [.NET, Razor Pages, SQL Server, Stripe]
 proof: Live product, backend lead
+share: Delivery planning and live driver progress
 links:
   - { label: Visit Tent Workspace, url: "https://www.tent-workspace.com/" }
 image:

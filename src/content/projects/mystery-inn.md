@@ -1,5 +1,6 @@
 ---
 title: Four suspects who can keep a secret
+search: Detective game with LLM characters
 summary: A detective game in your own words. The suspects are played by a small language model on your own computer, and none of them can give the thief away.
 group: games
 order: 4

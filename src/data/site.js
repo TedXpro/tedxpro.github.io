@@ -1,4 +1,7 @@
 export const name = "Yohannes Woldeyes";
+export const fullName = "Yohannes Belay Woldeyes";
+// The other ways people write and search for it.
+export const otherNames = [name, "Yohannes Belay"];
 export const role = "Software Engineer · Applied AI & ML";
 export const emailCode = "am9oYW5uZXMud29sZGV5ZXNAZ21haWwuY29t";
 export const resume = "/Yohannes_Woldeyes_Resume.pdf";

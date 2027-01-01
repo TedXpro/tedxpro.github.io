@@ -1,5 +1,6 @@
 ---
 title: A squad that plans its attack together
+search: GOAP squad AI in C++20
 summary: A scout, a vanguard and a medic attack four raiders. Nobody scripts them. Each plans its own actions and shares what it sees.
 group: games
 order: 5
