@@ -1,5 +1,6 @@
 ---
 title: A drone that teaches itself to survive
+search: Deep reinforcement learning drone in PyTorch
 summary: A simulated drone that starts out knowing nothing and learns to avoid mines while collecting gold, using only what it can sense.
 group: games
 order: 3

@@ -1,5 +1,6 @@
 ---
 title: A board game learned from its rules alone
+search: AlphaZero-style Quoridor AI in PyTorch
 summary: A race with walls on a small board. The AI got only the rules, and learned the rest from 28,000 games against itself.
 group: games
 order: 2

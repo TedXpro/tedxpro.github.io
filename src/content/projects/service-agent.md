@@ -1,5 +1,6 @@
 ---
 title: Repairing a customer service agent
+search: Debugging an AI customer service agent with tests
 summary: Found out why an AI support agent kept giving up, rewrote its instructions, and proved the fix with repeatable tests.
 group: ai
 order: 4

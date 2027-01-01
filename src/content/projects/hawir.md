@@ -1,5 +1,6 @@
 ---
 title: Hawir
+search: Hawir, bus booking for Ethiopia
 summary: Travellers in Ethiopia book a bus seat, pay for it and follow the bus on a map. Travel agencies run their trips and see their revenue in one place.
 group: products
 order: 3
@@ -8,6 +9,7 @@ part: I was one of two backend engineers in a team of four.
 shared: true
 built: [Go, Gin, MongoDB, React, Google Maps API, Chapa Payments, JWT]
 proof: Go backend, live maps and Chapa payments
+share: Bus tickets and live maps for Ethiopia
 links:
   - { label: See the code, url: "https://github.com/yigebis/Hawir" }
 image:

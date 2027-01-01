@@ -7,6 +7,8 @@ const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
+    // What someone would type to find it. Becomes the title in search results.
+    search: z.string().optional(),
     summary: z.string(),
     group: z.enum(["ai", "products", "games"]),
     order: z.number(),
@@ -16,6 +18,8 @@ const projects = defineCollection({
     shared: z.boolean().default(false),
     built: z.array(z.string()),
     proof: z.string(),
+    // The line on the sharing image, when the proof needs the page around it.
+    share: z.string().optional(),
     // The gold leaf picture for this project. Products with an image use that instead.
     scene: z.enum(["surge", "search", "arena", "bubble", "pages", "shelf", "lock", "pack", "board", "notebook", "routes"]).optional(),
     links: z.array(z.object({ label: z.string(), url: z.url() })).min(1),

@@ -1,5 +1,6 @@
 ---
 title: BirrWise
+search: BirrWise, multi-currency personal finance
 summary: Personal finance for people who earn and spend in more than one currency. My own product, from idea to launch.
 group: products
 order: 1
@@ -7,6 +8,7 @@ when: January 2026 to now
 part: I'm the founder and only engineer. I designed it, built it and keep it running.
 built: [Next.js, TypeScript, PostgreSQL, Supabase, Redis, Tailwind CSS]
 proof: My own product, live today
+share: Personal finance in more than one currency
 links:
   - { label: Visit BirrWise, url: "https://www.birrwise.com/" }
   - { label: Release notes, url: "https://www.birrwise.com/changelog" }
