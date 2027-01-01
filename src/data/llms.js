@@ -2,7 +2,7 @@
 // so a new project appears here by itself.
 import { getCollection } from "astro:content";
 import { GROUPS } from "../scripts/qulf/commands.js";
-import { groups, name, profiles, resume, role } from "./site.js";
+import { fullName, groups, profiles, resume, role } from "./site.js";
 
 export async function llms(site, full) {
   const at = (path) => new URL(path, site).href;
@@ -30,7 +30,7 @@ export async function llms(site, full) {
 
   return new Response(
     [
-      `# ${name}`,
+      `# ${fullName}`,
       `> ${role}, in Madrid. Builds backends and applied AI, and publishes the results with the misses included.`,
       `From Ethiopia, studying for a master's in computer science and business technology at IE University, after a year as a software engineer at Tent Softlab in Valencia. Speaks English and Amharic.`,
       ...groups.map((g) => `## ${g.title}\n\n${projects.filter((p) => p.data.group === g.id).map(full ? long : short).join(full ? "\n\n" : "\n")}`),

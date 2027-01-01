@@ -7,7 +7,8 @@ import Film from "../../components/Film.astro";
 import Replay from "../../components/Replay.astro";
 import Playground from "../../components/Playground.astro";
 import playgroundStyles from "../../styles/playground.css?url";
-import { groups, name } from "../../data/site.js";
+import { fullName, groups } from "../../data/site.js";
+import { square } from "../../data/share.js";
 
 export async function getStaticPaths() {
   const rank = (p) => groups.findIndex((g) => g.id === p.data.group) * 100 + p.data.order;
@@ -19,7 +20,7 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const { title, summary, when, part, shared, built, links, image, recordings, compare, replay, playground, blueprint, tests, causes } = project.data;
+const { title, search, summary, when, part, shared, built, links, image, recordings, compare, replay, playground, blueprint, tests, causes } = project.data;
 const [main, ...others] = links;
 // A game opens with its recording and its links, and its numbers move down beside the text.
 const [film, ...films] = recordings;
@@ -35,10 +36,18 @@ const data = [
     name: title,
     description: summary,
     url: at(`/work/${project.id}/`),
-    [shared ? "contributor" : "creator"]: { "@type": "Person", "@id": at("/#person"), name, url: at("/") },
+    [shared ? "contributor" : "creator"]: { "@type": "Person", "@id": at("/#person"), name: fullName, url: at("/") },
+    image: square(project.id, Astro.site),
     keywords: built.join(", "),
     ...(code && { codeRepository: code }),
     sameAs: links.map((l) => l.url),
+  },
+  {
+    "@type": "WebPage",
+    name: search ?? title,
+    url: at(`/work/${project.id}/`),
+    primaryImageOfPage: square(project.id, Astro.site),
+    mainEntity: { "@id": at(`/work/${project.id}/#project`) },
   },
   {
     "@type": "BreadcrumbList",
@@ -47,7 +56,7 @@ const data = [
 ];
 ---
 
-<Base title={title} current="work" description={summary} data={data}>
+<Base title={title} search={search} share={project.id} current="work" description={summary} data={data}>
   {playground && <link slot="head" rel="stylesheet" href={playgroundStyles} />}
   <article>
     {playground ? <Playground project={project} /> : <header class:list={["project-top", image ? "photo" : "wall", { game: film }]} style={image && `--shot: url(${image.src})`}>

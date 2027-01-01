@@ -1,5 +1,12 @@
 {
   "framework": "astro",
+  "redirects": [
+    {
+      "source": "/og-image.jpg",
+      "destination": "/share/home.jpg",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",
@@ -29,7 +36,7 @@
       ]
     },
     {
-      "source": "/og-image.jpg",
+      "source": "/share/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
